@@ -1,0 +1,9 @@
+project: savantenvs/BabylonNative
+target: fuzz_draco_decode
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_draco_decode/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_draco_decode
+    libfuzzer: true
+    timeout: 5

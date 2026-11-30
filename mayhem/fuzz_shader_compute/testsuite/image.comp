@@ -1,0 +1,12 @@
+#version 310 es
+precision highp float;
+precision highp int;
+layout(local_size_x = 1, local_size_y = 1) in;
+layout(std430, binding = 6) readonly buffer Source { uint data[]; };
+layout(rgba8, binding = 0) writeonly uniform highp image2D dest;
+uniform float scale;
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    uint i = uint(p.y) * 4u + uint(p.x);
+    imageStore(dest, p, vec4(float(data[i]) / 255.0 * scale, float(i) / 255.0, 0.0, 1.0));
+}

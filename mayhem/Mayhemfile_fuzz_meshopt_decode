@@ -1,0 +1,9 @@
+project: savantenvs/BabylonNative
+target: fuzz_meshopt_decode
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_meshopt_decode/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_meshopt_decode
+    libfuzzer: true
+    timeout: 5

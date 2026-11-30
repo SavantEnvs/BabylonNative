@@ -1,0 +1,9 @@
+project: savantenvs/BabylonNative
+target: fuzz_shader_cache_load
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_shader_cache_load/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_shader_cache_load
+    libfuzzer: true
+    timeout: 5

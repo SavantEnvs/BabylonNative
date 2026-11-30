@@ -1,0 +1,9 @@
+project: savantenvs/BabylonNative
+target: fuzz_canvas_path2d
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_canvas_path2d/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_canvas_path2d
+    libfuzzer: true
+    timeout: 5
